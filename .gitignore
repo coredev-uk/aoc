@@ -1,8 +1,11 @@
 # Puzzle inputs are per-user; AoC asks that they are not published
 input.txt
 
-# local environment
-.env
+# Go: test binaries, coverage, profiles, delve
+*.test
+*.out
+*.prof
+__debug_bin*
 
 # devenv
 .devenv*
@@ -14,3 +17,6 @@ devenv.local.yaml
 
 # pre-commit
 .pre-commit-config.yaml
+
+# macOS
+.DS_Store
