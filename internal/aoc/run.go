@@ -34,8 +34,11 @@ func Run[T any](part1, part2 func(string) T) {
 	flag.Parse()
 
 	input, err := Read(*path)
+	if err == nil && input == "" {
+		err = fmt.Errorf("%s is empty", *path)
+	}
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "%v\ndownload it with: just fetch <day>\n", err)
+		fmt.Fprintf(os.Stderr, "%v\npaste the puzzle input from adventofcode.com into it\n", err)
 		os.Exit(1)
 	}
 	for i, part := range []func(string) T{part1, part2} {
@@ -66,6 +69,9 @@ func Check[T comparable](t *testing.T, part func(string) T, example string, want
 // Bench times part against input.txt in the package directory.
 func Bench[T any](b *testing.B, part func(string) T) {
 	input, err := Read("input.txt")
+	if err == nil && input == "" {
+		b.Skip("input.txt is empty")
+	}
 	if err != nil {
 		b.Skip(err)
 	}

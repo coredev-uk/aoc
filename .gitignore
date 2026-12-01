@@ -1,8 +1,7 @@
 # Puzzle inputs are per-user; AoC asks that they are not published
 input.txt
-input.txt.tmp
 
-# AOC_SESSION
+# local environment
 .env
 
 # devenv

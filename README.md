@@ -29,18 +29,17 @@ Needs [Nix](https://nixos.org) and [devenv](https://devenv.sh); [direnv](https:/
 
 ```sh
 direnv allow                            # or: devenv shell
-echo 'AOC_SESSION=<cookie>' >> .env     # the "session" cookie from adventofcode.com
-just new                                # scaffold today's day and download its input
+just new                                # scaffold today's day with an empty input.txt
+$EDITOR 2026/day01/input.txt            # paste the puzzle input from adventofcode.com
 just watch                              # re-run its tests and solution on every save
 ```
 
 Every recipe takes a day, defaulting to today (puzzles unlock at midnight EST), then a part: `1`, `2` or `all` (the default).
-`just run 3 2` solves day 3 part 2. Another year: `just year=2023 run 4`, or `AOC_YEAR=2023` in `.env`.
+`just run 3 2` solves day 3 part 2. Another year: `just year=2023 run 4`, or `AOC_YEAR=2023`.
 
 | Recipe | Does |
 | ------ | ---- |
-| `just new [day]` | Copy `<year>/_template` into `<year>/dayNN` and fetch the input |
-| `just fetch [day]` | Download `input.txt`; refuses before the puzzle unlocks |
+| `just new [day]` | Copy `<year>/_template` into `<year>/dayNN`, with an empty `input.txt` to paste into |
 | `just run [day] [part] [args]` | Solve against `input.txt` (Go: `-input example.txt`) |
 | `just test [day] [part]` | Check against the examples; a part skips until its example and answer are filled in |
 | `just watch [day] [part]` | Test and run on every save |
@@ -61,10 +60,10 @@ A new language is a new directory under [`templates/`](templates); tweak a year'
 
 ```
 devenv.nix, devenv.yaml   shared tools; devenv.yaml imports each year's devenv.nix
-justfile                  init, new, fetch; run/test/watch dispatch to <year>/justfile
+justfile                  init, new; run/test/watch dispatch to <year>/justfile
 templates/<lang>/         year skeletons (go, deno)
 internal/aoc/             Go helpers: Run, Check, Bench, Ints, Lines, Grid
-<year>/dayNN/             one day; input.txt is downloaded, never committed
+<year>/dayNN/             one day; input.txt is pasted in, never committed
 ```
 
 Inputs stay out of git because [Advent of Code asks](https://adventofcode.com/about#faq_copying) that they are not shared.
