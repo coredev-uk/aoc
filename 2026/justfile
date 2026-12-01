@@ -20,18 +20,10 @@ run day part="all" *args:
 example day part="all":
     cd day{{ day }} && go run . -example {{ if part == "all" { "" } else { "-part " + part } }}
 
-# Test a day's parts against their examples
-test day part="all":
-    go test -run '{{ if part == "all" { "" } else { "Part" + part + "$" } }}' ./day{{ day }}
-
-# Re-run tests and the example on save
+# Re-run the example on save
 watch day part="all":
     watchexec -c -r -e go,txt -w day{{ day }} -w ../internal -- \
-      'cd day{{ day }} && go test -run "{{ if part == "all" { "" } else { "Part" + part + "$" } }}" . && go run . -example {{ if part == "all" { "" } else { "-part " + part } }}'
-
-# Benchmark parts against input.txt
-bench day part="all":
-    go test -run '^$' -bench '{{ if part == "all" { "." } else { "Part" + part + "$" } }}' -benchmem ./day{{ day }}
+      'cd day{{ day }} && go run . -example {{ if part == "all" { "" } else { "-part " + part } }}'
 
 # Step through a day in delve
 debug day part="all":

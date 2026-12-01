@@ -75,10 +75,10 @@ run day=today part="all" *args: (_part part) (do "run" day part args)
 # Run a day's solution against its example.txt
 example day=today part="all": (_part part) (do "example" day part)
 
-# Test a day's parts against example.txt
+# Test a day's parts against example.txt, in years whose justfile has tests
 test day=today part="all": (_part part) (do "test" day part)
 
-# Re-run a day's tests and example on save
+# Re-run a day's example, and its tests where the year has them, on save
 watch day=today part="all": (_part part) (do "watch" day part)
 
 # Run any recipe from <year>/justfile with a zero-padded day, e.g. `just do bench 3 2`

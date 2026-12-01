@@ -1,3 +1,4 @@
+// Package aoc holds what the Go years share: parsing and grid helpers.
 package aoc
 
 import (
