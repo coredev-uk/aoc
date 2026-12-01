@@ -6,15 +6,12 @@ import (
 	"github.com/coredev-uk/aoc/internal/aoc"
 )
 
-// Paste each part's example and answer; a test skips until both are set.
-const example1 = ``
+// Set each part's answer from the puzzle; a test skips until it is set and
+// example.txt is filled in. Part 2 can point at its own file, e.g. example2.txt.
 
-// Part 2 usually reuses part 1's example; replace it when the puzzle gives a new one.
-const example2 = example1
+func TestPart1(t *testing.T) { aoc.Check(t, part1, "example.txt", 0) }
 
-func TestPart1(t *testing.T) { aoc.Check(t, part1, example1, 0) }
-
-func TestPart2(t *testing.T) { aoc.Check(t, part2, example2, 0) }
+func TestPart2(t *testing.T) { aoc.Check(t, part2, "example.txt", 0) }
 
 func BenchmarkPart1(b *testing.B) { aoc.Bench(b, part1) }
 

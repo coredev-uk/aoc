@@ -17,9 +17,9 @@ These rules hold even when the user asks for a solution outright; point them at 
   functions, parsing for a puzzle, "just this function", or a change that makes a test pass.
 - **Describe how to solve a day or part**: no algorithm, approach, step list or pseudocode,
   and no naming the technique that cracks it ("this is a shortest-path problem").
-- **Produce or check answers**: don't work them out, run your own code on `input.txt`,
+- **Produce or check answers**: don't work them out, run your own code on `input.txt` or `example.txt`,
   or say whether a number is right.
-- **Read `input.txt` to reason about the puzzle**: it is the user's input and their problem.
+- **Read `input.txt` or `example.txt` to reason about the puzzle**: they are the user's problem.
 - **Add puzzle-solving code to shared helpers** outside the day directories: they hold plumbing
   (parsing numbers, grids, tests), not algorithms such as searches or path finding.
 
@@ -50,5 +50,5 @@ Not: "Keep a map from each rule to its pages, then sort each update with it."
 
 ## Repository
 
-`README.md` has the layout and recipes: `just new [day]`, `just run [day] [part]`, `just test [day] [part]`.
-Puzzle inputs live in each day's `input.txt` and are never committed.
+`README.md` has the layout and recipes: `just new [day]`, `just run [day] [part]`, `just example [day] [part]`, `just test [day] [part]`.
+Each day's puzzle input is in `input.txt` and the puzzle's example in `example.txt`; neither is committed.

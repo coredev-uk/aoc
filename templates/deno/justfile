@@ -1,21 +1,23 @@
 # Deno year. Called from the root justfile with a zero-padded day (`01`) and a part (1, 2 or all).
-# Each day has p1.ts and p2.ts reading input.txt from its own directory.
+# Each day has p1.ts and p2.ts reading input.txt, or example.txt when passed --example.
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-all := "for p in p1 p2; do [ ! -f $p.ts ] || deno run --allow-read $p.ts; done"
-
-# Run a day's parts
+# Run a day's parts against input.txt
 run day part="all":
-    cd day{{ day }} && {{ if part == "all" { all } else { "deno run --allow-read p" + part + ".ts" } }}
+    cd day{{ day }} && for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --allow-read $p.ts; done
+
+# Run a day's parts against example.txt
+example day part="all":
+    cd day{{ day }} && for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --allow-read $p.ts --example; done
 
 # Run a day's *_test.ts files; a part filters to tests named "part N"
 test day part="all":
     cd day{{ day }} && deno test --allow-read --permit-no-files {{ if part == "all" { "" } else { "--filter 'part " + part + "'" } }}
 
-# Re-run a day's parts on save
+# Re-run a day's parts against example.txt on save
 watch day part="all":
-    cd day{{ day }} && watchexec -c -r -e ts,txt -- '{{ if part == "all" { all } else { "deno run --allow-read p" + part + ".ts" } }}'
+    cd day{{ day }} && watchexec -c -r -e ts,txt -- 'for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --allow-read $p.ts --example; done'
 
 # Lint every day of the year
 lint *_:

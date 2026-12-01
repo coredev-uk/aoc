@@ -20,10 +20,15 @@ func part2(input string) int {
 }
 
 func main() {
+	example := flag.Bool("example", false, "read example.txt instead of input.txt")
 	part := flag.Int("part", 0, "run only part 1 or 2")
 	flag.Parse()
 
-	data, err := os.ReadFile("input.txt")
+	file := "input.txt"
+	if *example {
+		file = "example.txt"
+	}
+	data, err := os.ReadFile(file)
 	if err != nil {
 		log.Fatal(err)
 	}

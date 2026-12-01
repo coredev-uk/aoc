@@ -21,7 +21,7 @@ init lang yr=year:
     grep -qx '  - ./{{ yr }}' devenv.yaml || printf '  - ./%s\n' {{ yr }} >> devenv.yaml
     echo "created {{ yr }} ({{ lang }}); reload the shell: direnv reload"
 
-# Scaffold a day from <year>/_template, with an empty input.txt to paste into
+# Scaffold a day from <year>/_template, with empty input.txt and example.txt to paste into
 new day=today:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -32,16 +32,19 @@ new day=today:
       dst=$dir/$(basename "$src")
       [ -e "$dst" ] || sed -e 's/@YEAR@/{{ year }}/g' -e "s/@DAY@/$num/g" "$src" > "$dst"
     done
-    touch "$dir/input.txt"
-    echo "scaffolded $dir; paste your input into $dir/input.txt"
+    touch "$dir/input.txt" "$dir/example.txt"
+    echo "scaffolded $dir; paste the puzzle's example into example.txt and your input into input.txt"
 
 # Run a day's solution against its input.txt; part is 1, 2 or all
 run day=today part="all" *args: (_part part) (do "run" day part args)
 
-# Test a day's parts against their examples
+# Run a day's solution against its example.txt
+example day=today part="all": (_part part) (do "example" day part)
+
+# Test a day's parts against example.txt
 test day=today part="all": (_part part) (do "test" day part)
 
-# Re-run a day's tests and solution on save
+# Re-run a day's tests and example on save
 watch day=today part="all": (_part part) (do "watch" day part)
 
 # Run any recipe from <year>/justfile with a zero-padded day, e.g. `just do bench 3 2`

@@ -6,14 +6,18 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 run day part="all" *args:
     cd day{{ day }} && go run . {{ if part == "all" { "" } else { "-part " + part } }} {{ args }}
 
+# Run a day against its example.txt
+example day part="all":
+    cd day{{ day }} && go run . -example {{ if part == "all" { "" } else { "-part " + part } }}
+
 # Test a day's parts against their examples
 test day part="all":
     go test -run '{{ if part == "all" { "" } else { "Part" + part + "$" } }}' ./day{{ day }}
 
-# Re-run tests and solution on save
+# Re-run tests and the example on save
 watch day part="all":
     watchexec -c -r -e go,txt -w day{{ day }} -w ../internal -- \
-      'cd day{{ day }} && go test -run "{{ if part == "all" { "" } else { "Part" + part + "$" } }}" . && go run . {{ if part == "all" { "" } else { "-part " + part } }}'
+      'cd day{{ day }} && go test -run "{{ if part == "all" { "" } else { "Part" + part + "$" } }}" . && go run . -example {{ if part == "all" { "" } else { "-part " + part } }}'
 
 # Benchmark parts against input.txt
 bench day part="all":

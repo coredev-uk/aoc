@@ -1,4 +1,5 @@
 // Advent of Code @YEAR@, day @DAY@, part 2: https://adventofcode.com/@YEAR@/day/@DAY@
-const lines = (await Deno.readTextFile("input.txt")).trimEnd().split("\n");
+const file = Deno.args.includes("--example") ? "example.txt" : "input.txt";
+const lines = (await Deno.readTextFile(file)).trimEnd().split("\n");
 
 console.log(lines.length);

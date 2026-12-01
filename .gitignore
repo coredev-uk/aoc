@@ -1,5 +1,6 @@
-# Puzzle inputs are per-user; AoC asks that they are not published
+# Puzzle inputs and examples are puzzle content; AoC asks that it is not published
 input.txt
+example*.txt
 
 # Go: test binaries, coverage, profiles, delve
 *.test

@@ -29,9 +29,9 @@ Needs [Nix](https://nixos.org) and [devenv](https://devenv.sh); [direnv](https:/
 
 ```sh
 direnv allow                            # or: devenv shell
-just new                                # scaffold today's day with an empty input.txt
-$EDITOR 2026/day01/input.txt            # paste the puzzle input from adventofcode.com
-just watch                              # re-run its tests and solution on every save
+just new                                # scaffold today's day with empty input.txt and example.txt
+$EDITOR 2026/day01/example.txt          # paste the puzzle's example, and your input into input.txt
+just watch                              # re-run its tests and the example on every save
 ```
 
 Every recipe takes a day, defaulting to today (puzzles unlock at midnight EST), then a part: `1`, `2` or `all` (the default).
@@ -39,10 +39,11 @@ Every recipe takes a day, defaulting to today (puzzles unlock at midnight EST), 
 
 | Recipe | Does |
 | ------ | ---- |
-| `just new [day]` | Copy `<year>/_template` into `<year>/dayNN`, with an empty `input.txt` to paste into |
+| `just new [day]` | Copy `<year>/_template` into `<year>/dayNN`, with empty `input.txt` and `example.txt` to paste into |
 | `just run [day] [part]` | Solve against the day's `input.txt` |
-| `just test [day] [part]` | Check against the examples; a part skips until its example and answer are filled in |
-| `just watch [day] [part]` | Test and run on every save |
+| `just example [day] [part]` | Solve against the day's `example.txt` |
+| `just test [day] [part]` | Check against `example.txt`; a part skips until it and the answer are filled in |
+| `just watch [day] [part]` | Test and run the example on every save |
 | `just do <recipe> [day] [part]` | Any recipe of the year's own justfile, e.g. `just do bench 3 2`, `just do debug 3 1` |
 
 ## Adding a year
@@ -52,7 +53,7 @@ just init go 2027       # copies templates/go to 2027/ and imports it into deven
 direnv reload
 ```
 
-A year is self-describing: `devenv.nix` brings its toolchain, `justfile` implements `run`, `test` and `watch` for a zero-padded day and a part,
+A year is self-describing: `devenv.nix` brings its toolchain, `justfile` implements `run`, `example`, `test` and `watch` for a zero-padded day and a part,
 and `_template/` holds the files of a new day, with `@YEAR@` and `@DAY@` substituted.
 A new language is a new directory under [`templates/`](templates); tweak a year's own copy to change only that year.
 
@@ -60,10 +61,10 @@ A new language is a new directory under [`templates/`](templates); tweak a year'
 
 ```
 devenv.nix, devenv.yaml   shared tools; devenv.yaml imports each year's devenv.nix
-justfile                  init, new; run/test/watch dispatch to <year>/justfile
+justfile                  init, new; run/example/test/watch dispatch to <year>/justfile
 templates/<lang>/         year skeletons (go, deno)
 internal/aoc/             Go helpers: Check, Bench, Ints, Lines, Grid
-<year>/dayNN/             one day; input.txt is pasted in, never committed
+<year>/dayNN/             one day; input.txt and example.txt are pasted in, never committed
 ```
 
-Inputs stay out of git because [Advent of Code asks](https://adventofcode.com/about#faq_copying) that they are not shared.
+Inputs and examples stay out of git because [Advent of Code asks](https://adventofcode.com/about#faq_copying) that puzzle content is not shared.
