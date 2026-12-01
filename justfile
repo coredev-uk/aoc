@@ -35,6 +35,27 @@ new day=today:
     touch "$dir/input.txt" "$dir/example.txt"
     echo "scaffolded $dir; paste the puzzle's example into example.txt and your input into input.txt"
 
+# Delete a day of the current year, solution and inputs included
+[confirm("Delete this day, solution and inputs included?")]
+rm day:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    dir={{ year }}/day$(printf %02d "$((10#{{ day }}))")
+    if [ ! -d "$dir" ]; then echo "$dir does not exist" >&2; exit 1; fi
+    rm -r "$dir"
+    echo "deleted $dir"
+
+# Delete a whole year and drop it from the dev shell
+[confirm("Delete this whole year, every day included?")]
+rm-year yr:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! {{ yr }} =~ ^[0-9]{4}$ ]]; then echo "'{{ yr }}' is not a year" >&2; exit 1; fi
+    if [ ! -d {{ yr }} ]; then echo "{{ yr }} does not exist" >&2; exit 1; fi
+    rm -r {{ yr }}
+    sed -i '\|^  - \./{{ yr }}$|d' devenv.yaml
+    echo "deleted {{ yr }}; reload the shell: direnv reload"
+
 # Run a day's solution against its input.txt; part is 1, 2 or all
 run day=today part="all" *args: (_part part) (do "run" day part args)
 

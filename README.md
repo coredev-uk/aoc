@@ -45,6 +45,8 @@ Every recipe takes a day, defaulting to today (puzzles unlock at midnight EST), 
 | `just test [day] [part]` | Check against `example.txt`; a part skips until it and the answer are filled in |
 | `just watch [day] [part]` | Test and run the example on every save |
 | `just do <recipe> [day] [part]` | Any recipe of the year's own justfile, e.g. `just do bench 3 2`, `just do debug 3 1` |
+| `just rm <day>` | Delete a day you started but won't finish; asks first (`just --yes rm 3` skips the prompt) |
+| `just rm-year <year>` | Delete a year and drop it from `devenv.yaml`; asks first |
 
 ## Adding a year
 
