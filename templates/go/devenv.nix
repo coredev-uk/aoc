@@ -8,6 +8,4 @@
     golangci-lint
     delve
   ];
-
-  git-hooks.hooks.gofmt.enable = true;
 }
