@@ -48,5 +48,9 @@ watch day=today part="all": (_part part) (do "watch" day part)
 do recipe day=today *args:
     @just -f {{ year }}/justfile {{ recipe }} {{ replace_regex(day, '^0*(\d)$', '0$1') }} {{ args }}
 
+# Lint and test every year listed in devenv.yaml (what CI runs)
+check:
+    for y in $(sed -n 's|^  - \./||p' devenv.yaml); do echo "── $y"; just -f "$y/justfile" check; done
+
 _part part:
     @{{ if part =~ '^(1|2|all)$' { "true" } else { error("part must be 1, 2 or all, not '" + part + "'") } }}

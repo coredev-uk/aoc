@@ -2,6 +2,7 @@
 
 ### Advent of Code
 
+[![CI](https://img.shields.io/github/actions/workflow/status/coredev-uk/aoc/ci.yml?branch=main)](https://github.com/coredev-uk/aoc/actions/workflows/ci.yml)
 [![Go 1.27](https://img.shields.io/badge/go-1.27-00ADD8?logo=go&logoColor=white)](go.mod)
 [![Deno](https://img.shields.io/badge/deno-2-000000?logo=deno&logoColor=white)](templates/deno)
 [![Built with devenv](https://img.shields.io/endpoint?url=https://devenv.sh/devenv-badge.json)](https://devenv.sh)
@@ -44,6 +45,7 @@ Every recipe takes a day, defaulting to today (puzzles unlock at midnight EST), 
 | `just test [day] [part]` | Check against the examples; a part skips until its example and answer are filled in |
 | `just watch [day] [part]` | Test and run on every save |
 | `just do <recipe> [day] [part]` | Any recipe of the year's own justfile, e.g. `just do bench 3 2`, `just do debug 3 1` |
+| `just check` | Lint and test every year; CI runs it through `devenv test` |
 
 ## Adding a year
 
@@ -53,6 +55,7 @@ direnv reload
 ```
 
 A year is self-describing: `devenv.nix` brings its toolchain, `justfile` implements `run`, `test` and `watch` for a zero-padded day and a part,
+plus `check` for the whole year,
 and `_template/` holds the files of a new day, with `@YEAR@` and `@DAY@` substituted.
 A new language is a new directory under [`templates/`](templates); tweak a year's own copy to change only that year.
 

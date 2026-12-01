@@ -13,4 +13,7 @@
   enterShell = ''
     echo "aoc: just --list for recipes"
   '';
+
+  # `devenv test`, which CI runs
+  enterTest = "just check";
 }

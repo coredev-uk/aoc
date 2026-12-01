@@ -20,3 +20,9 @@ watch day part="all":
 # Lint every day of the year
 lint *_:
     deno lint
+
+# Lint, type-check and test every day
+check *_:
+    deno lint
+    deno check day*/*.ts
+    deno test --allow-read --permit-no-files
