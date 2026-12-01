@@ -34,17 +34,17 @@ just new                                # scaffold today's day and download its 
 just watch                              # re-run its tests and solution on every save
 ```
 
-Every recipe takes a day and defaults to today (puzzles unlock at midnight EST).
-Another year: `just year=2023 run 4`, or `AOC_YEAR=2023` in `.env`.
+Every recipe takes a day, defaulting to today (puzzles unlock at midnight EST), then a part: `1`, `2` or `all` (the default).
+`just run 3 2` solves day 3 part 2. Another year: `just year=2023 run 4`, or `AOC_YEAR=2023` in `.env`.
 
 | Recipe | Does |
 | ------ | ---- |
 | `just new [day]` | Copy `<year>/_template` into `<year>/dayNN` and fetch the input |
 | `just fetch [day]` | Download `input.txt`; refuses before the puzzle unlocks |
-| `just run [day] [args]` | Solve both parts against `input.txt` (Go: `-part 2`, `-input example.txt`) |
-| `just test [day]` | Check the parts against the examples pasted into the day's tests |
-| `just watch [day]` | Test and run on every save |
-| `just do <recipe> [day]` | Any recipe of the year's own justfile, e.g. `just do bench 3`, `just do debug 3` |
+| `just run [day] [part] [args]` | Solve against `input.txt` (Go: `-input example.txt`) |
+| `just test [day] [part]` | Check against the examples; a part skips until its example and answer are filled in |
+| `just watch [day] [part]` | Test and run on every save |
+| `just do <recipe> [day] [part]` | Any recipe of the year's own justfile, e.g. `just do bench 3 2`, `just do debug 3 1` |
 
 ## Adding a year
 
@@ -53,7 +53,7 @@ just init go 2027       # copies templates/go to 2027/ and imports it into deven
 direnv reload
 ```
 
-A year is self-describing: `devenv.nix` brings its toolchain, `justfile` implements `run`, `test` and `watch` for a zero-padded day,
+A year is self-describing: `devenv.nix` brings its toolchain, `justfile` implements `run`, `test` and `watch` for a zero-padded day and a part,
 and `_template/` holds the files of a new day, with `@YEAR@` and `@DAY@` substituted.
 A new language is a new directory under [`templates/`](templates); tweak a year's own copy to change only that year.
 

@@ -1,27 +1,28 @@
-# Go year. Called from the root justfile with a zero-padded day (`01`).
+# Go year. Called from the root justfile with a zero-padded day (`01`) and a part (1, 2 or all).
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-# Run a day; flags: -part 2, -input example.txt
-run day *args:
-    go run ./day{{ day }} {{ args }}
+# Run a day; extra flags: -input example.txt
+run day part="all" *args:
+    go run ./day{{ day }} {{ if part == "all" { "" } else { "-part " + part } }} {{ args }}
 
-# Test a day against its examples
-test day:
-    go test ./day{{ day }}
+# Test a day's parts against their examples
+test day part="all":
+    go test -run '{{ if part == "all" { "" } else { "Part" + part + "$" } }}' ./day{{ day }}
 
 # Re-run tests and solution on save
-watch day:
-    watchexec -c -r -e go,txt -w day{{ day }} -w ../internal -- 'go test ./day{{ day }} && go run ./day{{ day }}'
+watch day part="all":
+    watchexec -c -r -e go,txt -w day{{ day }} -w ../internal -- \
+      'go test -run "{{ if part == "all" { "" } else { "Part" + part + "$" } }}" ./day{{ day }} && go run ./day{{ day }} {{ if part == "all" { "" } else { "-part " + part } }}'
 
-# Benchmark both parts against input.txt
-bench day:
-    go test -run '^$' -bench . -benchmem ./day{{ day }}
+# Benchmark parts against input.txt
+bench day part="all":
+    go test -run '^$' -bench '{{ if part == "all" { "." } else { "Part" + part + "$" } }}' -benchmem ./day{{ day }}
 
 # Step through a day in delve
-debug day:
-    dlv debug ./day{{ day }}
+debug day part="all":
+    dlv debug ./day{{ day }} -- {{ if part == "all" { "" } else { "-part " + part } }}
 
 # Lint every day of the year
-lint day="":
+lint *_:
     golangci-lint run ./...

@@ -48,12 +48,15 @@ func Run[T any](part1, part2 func(string) T) {
 	}
 }
 
-// Check runs part on a puzzle example; it skips while the example is empty.
+// Check runs part on a puzzle example. It skips until both the example and
+// a non-zero answer are filled in, so an unwritten part cannot pass.
 func Check[T comparable](t *testing.T, part func(string) T, example string, want T) {
 	t.Helper()
-	example = strings.TrimSpace(example)
-	if example == "" {
-		t.Skip("no example yet")
+	// Raw string literals usually open with a newline; leading spaces can matter.
+	example = strings.TrimRight(strings.TrimLeft(example, "\n"), "\n")
+	var zero T
+	if example == "" || want == zero {
+		t.Skip("example or answer not filled in yet")
 	}
 	if got := part(example); got != want {
 		t.Errorf("got %v, want %v", got, want)

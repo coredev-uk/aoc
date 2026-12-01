@@ -54,15 +54,18 @@ fetch day=today:
     mv "$out.tmp" "$out"
     echo "wrote $out ($(wc -l < "$out") lines)"
 
-# Run a day's solution against its input.txt
-run day=today *args: (do "run" day args)
+# Run a day's solution against its input.txt; part is 1, 2 or all
+run day=today part="all" *args: (_part part) (do "run" day part args)
 
-# Test a day against its examples
-test day=today: (do "test" day)
+# Test a day's parts against their examples
+test day=today part="all": (_part part) (do "test" day part)
 
 # Re-run a day's tests and solution on save
-watch day=today: (do "watch" day)
+watch day=today part="all": (_part part) (do "watch" day part)
 
-# Run any recipe from <year>/justfile with a zero-padded day, e.g. `just do bench 3`
+# Run any recipe from <year>/justfile with a zero-padded day, e.g. `just do bench 3 2`
 do recipe day=today *args:
     @just -f {{ year }}/justfile {{ recipe }} {{ replace_regex(day, '^0*(\d)$', '0$1') }} {{ args }}
+
+_part part:
+    @{{ if part =~ '^(1|2|all)$' { "true" } else { error("part must be 1, 2 or all, not '" + part + "'") } }}
