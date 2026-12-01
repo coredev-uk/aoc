@@ -1,0 +1,22 @@
+# Deno year. Called from the root justfile with a zero-padded day (`01`).
+# Each day has p1.ts and/or p2.ts reading input.txt from its own directory.
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+parts := "for p in p1 p2; do [ ! -f $p.ts ] || deno run --allow-read $p.ts; done"
+
+# Run a day's parts
+run day *args:
+    cd day{{ day }} && {{ parts }}
+
+# Run a day's *_test.ts files
+test day:
+    cd day{{ day }} && deno test --allow-read --permit-no-files
+
+# Re-run a day's parts on save
+watch day:
+    cd day{{ day }} && watchexec -c -r -e ts,txt -- '{{ parts }}'
+
+# Lint every day of the year
+lint day="":
+    deno lint

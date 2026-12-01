@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
+inputs:
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/rolling
+  git-hooks:
+    url: github:cachix/git-hooks.nix
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
+
+# One module per year: each <year>/devenv.nix brings that year's language.
+# `just init <lang> <year>` appends here, so keep this list last.
+imports:
+  - ./2022
+  - ./2023
