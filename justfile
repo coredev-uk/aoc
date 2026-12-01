@@ -9,7 +9,7 @@ today := `date -u -d '-5 hours' +%-d`
 _default:
     @just --list --unsorted
 
-# Start a year from templates/<lang> and add it to the dev shell
+# Start a year from templates/<lang>, add it to the dev shell and scaffold its first day
 init lang yr=year:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -19,6 +19,10 @@ init lang yr=year:
     if [ -e {{ yr }} ]; then echo "{{ yr }} already exists" >&2; exit 1; fi
     cp -r templates/{{ lang }} {{ yr }}
     grep -qx '  - ./{{ yr }}' devenv.yaml || printf '  - ./%s\n' {{ yr }} >> devenv.yaml
+    # Today if the year's puzzles are running, otherwise day 1
+    day=1
+    if [ {{ yr }} = "$(date -u -d '-5 hours' +%Y)" ] && [ "$(date -u -d '-5 hours' +%m)" = 12 ]; then day={{ today }}; fi
+    just year={{ yr }} new "$day"
     echo "created {{ yr }} ({{ lang }}); reload the shell: direnv reload"
 
 # Scaffold a day from <year>/_template, with empty input.txt and example.txt to paste into

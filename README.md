@@ -51,7 +51,7 @@ Every recipe takes a day, defaulting to today (puzzles unlock at midnight EST), 
 ## Adding a year
 
 ```sh
-just init go 2027       # copies templates/go to 2027/ and imports it into devenv.yaml
+just init go 2027       # copies templates/go to 2027/, imports it into devenv.yaml and scaffolds day 1 (today in December)
 direnv reload
 ```
 
