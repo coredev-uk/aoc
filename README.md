@@ -40,6 +40,7 @@ Every recipe takes a day, defaulting to today (puzzles unlock at midnight EST), 
 | Recipe | Does |
 | ------ | ---- |
 | `just new [day]` | Copy `<year>/_template` into `<year>/dayNN`, with empty `input.txt` and `example.txt` to paste into |
+| `just next` | Scaffold the day after the year's last one |
 | `just run [day] [part]` | Solve against the day's `input.txt` |
 | `just example [day] [part]` | Solve against the day's `example.txt` |
 | `just test [day] [part]` | Check against `example.txt`; a part skips until it and the answer are filled in |
@@ -57,6 +58,7 @@ direnv reload
 
 A year is self-describing: `devenv.nix` brings its toolchain, `justfile` implements `run`, `example`, `test` and `watch` for a zero-padded day and a part,
 and `_template/` holds the files of a new day, with `@YEAR@` and `@DAY@` substituted.
+Inside a year's directory, `just new <day>` and `just next` work too; they pass through to the root justfile.
 A new language is a new directory under [`templates/`](templates); tweak a year's own copy to change only that year.
 
 ## Layout

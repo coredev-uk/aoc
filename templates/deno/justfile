@@ -3,6 +3,16 @@
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+year := file_name(justfile_directory())
+
+# Scaffold a day from _template
+new day:
+    @just -f ../justfile year={{ year }} new {{ day }}
+
+# Scaffold the day after the last one
+next:
+    @just -f ../justfile year={{ year }} next
+
 # Run a day's parts against input.txt
 run day part="all":
     cd day{{ day }} && for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --allow-read $p.ts; done

@@ -39,6 +39,15 @@ new day=today:
     touch "$dir/input.txt" "$dir/example.txt"
     echo "scaffolded $dir; paste the puzzle's example into example.txt and your input into input.txt"
 
+# Scaffold the day after the year's last one
+next:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    last=$(ls -d {{ year }}/day[0-9][0-9] 2>/dev/null | sed 's|.*/day||' | sort -n | tail -1)
+    day=$(( 10#${last:-0} + 1 ))
+    if (( day > 25 )); then echo "{{ year }} already has day 25" >&2; exit 1; fi
+    just year={{ year }} new "$day"
+
 # Delete a day of the current year, solution and inputs included
 [confirm("Delete this day, solution and inputs included?")]
 rm day:
