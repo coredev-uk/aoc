@@ -2,9 +2,9 @@
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-# Run a day; extra flags: -input example.txt
+# Run a day against its input.txt
 run day part="all" *args:
-    go run ./day{{ day }} {{ if part == "all" { "" } else { "-part " + part } }} {{ args }}
+    cd day{{ day }} && go run . {{ if part == "all" { "" } else { "-part " + part } }} {{ args }}
 
 # Test a day's parts against their examples
 test day part="all":
@@ -13,7 +13,7 @@ test day part="all":
 # Re-run tests and solution on save
 watch day part="all":
     watchexec -c -r -e go,txt -w day{{ day }} -w ../internal -- \
-      'go test -run "{{ if part == "all" { "" } else { "Part" + part + "$" } }}" ./day{{ day }} && go run ./day{{ day }} {{ if part == "all" { "" } else { "-part " + part } }}'
+      'cd day{{ day }} && go test -run "{{ if part == "all" { "" } else { "Part" + part + "$" } }}" . && go run . {{ if part == "all" { "" } else { "-part " + part } }}'
 
 # Benchmark parts against input.txt
 bench day part="all":
@@ -21,7 +21,7 @@ bench day part="all":
 
 # Step through a day in delve
 debug day part="all":
-    dlv debug ./day{{ day }} -- {{ if part == "all" { "" } else { "-part " + part } }}
+    cd day{{ day }} && dlv debug . -- {{ if part == "all" { "" } else { "-part " + part } }}
 
 # Lint every day of the year
 lint *_:

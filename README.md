@@ -40,7 +40,7 @@ Every recipe takes a day, defaulting to today (puzzles unlock at midnight EST), 
 | Recipe | Does |
 | ------ | ---- |
 | `just new [day]` | Copy `<year>/_template` into `<year>/dayNN`, with an empty `input.txt` to paste into |
-| `just run [day] [part] [args]` | Solve against `input.txt` (Go: `-input example.txt`) |
+| `just run [day] [part]` | Solve against the day's `input.txt` |
 | `just test [day] [part]` | Check against the examples; a part skips until its example and answer are filled in |
 | `just watch [day] [part]` | Test and run on every save |
 | `just do <recipe> [day] [part]` | Any recipe of the year's own justfile, e.g. `just do bench 3 2`, `just do debug 3 1` |
@@ -62,7 +62,7 @@ A new language is a new directory under [`templates/`](templates); tweak a year'
 devenv.nix, devenv.yaml   shared tools; devenv.yaml imports each year's devenv.nix
 justfile                  init, new; run/test/watch dispatch to <year>/justfile
 templates/<lang>/         year skeletons (go, deno)
-internal/aoc/             Go helpers: Run, Check, Bench, Ints, Lines, Grid
+internal/aoc/             Go helpers: Check, Bench, Ints, Lines, Grid
 <year>/dayNN/             one day; input.txt is pasted in, never committed
 ```
 
