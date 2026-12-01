@@ -15,7 +15,7 @@ games.forEach(line => {
 
 
     // for each match in t
-    numbers.forEach((number, index) => {
+    numbers.forEach(number => {
         if (winners.includes(number)) {
             if (alreadyMatched) {
                 points *= 2

@@ -10,7 +10,6 @@ let total = 0
 games.forEach(line => {
 
     const colours: { [k: string]: number } = {}
-    const id = line.split(':')[0].split(' ')[1]
     const sets = line.split(':')[1].split(';')
 
     sets.forEach(set => {
