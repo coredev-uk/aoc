@@ -15,11 +15,11 @@ next:
 
 # Run a day's parts against input.txt
 run day part="all":
-    cd day{{ day }} && for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --allow-read $p.ts; done
+    cd day{{ day }} && for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --check --allow-read $p.ts; done
 
 # Run a day's parts against example.txt
 example day part="all":
-    cd day{{ day }} && for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --allow-read $p.ts --example; done
+    cd day{{ day }} && for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --check --allow-read $p.ts --example; done
 
 # Run a day's *_test.ts files; a part filters to tests named "part N"
 test day part="all":
@@ -27,7 +27,7 @@ test day part="all":
 
 # Re-run a day's parts against example.txt on save
 watch day part="all":
-    cd day{{ day }} && watchexec -c -r -e ts,txt -- 'for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --allow-read $p.ts --example; done'
+    cd day{{ day }} && watchexec -c -r -e ts,txt -- 'for p in {{ if part == "all" { "p1 p2" } else { "p" + part } }}; do deno run --check --allow-read $p.ts --example; done'
 
 # Lint every day of the year
 lint *_:

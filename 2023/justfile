@@ -13,11 +13,11 @@ new day:
 next:
     @just -f ../justfile year={{ year }} next
 
-all := "for p in p1 p2; do [ ! -f $p.ts ] || deno run --allow-read $p.ts; done"
+all := "for p in p1 p2; do [ ! -f $p.ts ] || deno run --check --allow-read $p.ts; done"
 
 # Run a day's parts
 run day part="all":
-    cd day{{ day }} && {{ if part == "all" { all } else { "deno run --allow-read p" + part + ".ts" } }}
+    cd day{{ day }} && {{ if part == "all" { all } else { "deno run --check --allow-read p" + part + ".ts" } }}
 
 # Run a day's *_test.ts files; a part filters to tests named "part N"
 test day part="all":
@@ -25,7 +25,7 @@ test day part="all":
 
 # Re-run a day's parts on save
 watch day part="all":
-    cd day{{ day }} && watchexec -c -r -e ts,txt -- '{{ if part == "all" { all } else { "deno run --allow-read p" + part + ".ts" } }}'
+    cd day{{ day }} && watchexec -c -r -e ts,txt -- '{{ if part == "all" { all } else { "deno run --check --allow-read p" + part + ".ts" } }}'
 
 # Lint every day of the year
 lint *_:

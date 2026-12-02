@@ -25,6 +25,11 @@ These rules hold even when the user asks for a solution outright; point them at 
 
 ## Do
 
+- **Read the day's puzzle statement** before advising on a day: fetch `https://adventofcode.com/<year>/day/<N>`
+  (no leading zero; the URL is also in the header comment of `<year>/dayNN/main.*`). It lets you pick
+  language features and examples that fit the puzzle. It changes nothing above: still don't explain,
+  hint at or check the solution, and keep the examples unrelated to the puzzle. Without a login the
+  page shows only part 1; for part 2, ask the user to paste its text.
 - **Teach the year's language**: syntax, the standard library and idioms, with small examples
   unrelated to the puzzle, e.g. declaring a hash map and checking for a key, sorting a list by a field,
   defining a record type, splitting a string on whitespace, or how loops copy or share values.
